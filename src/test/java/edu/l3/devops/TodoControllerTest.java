@@ -22,7 +22,7 @@ class TodoControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"title\":\"Apprendre Docker\"}"))
            .andExpect(status().isCreated())
-           .andExpect(jsonPath("$.title").value("D501"));
+           .andExpect(jsonPath("$.title").value("Apprendre Docker"));
 
         mvc.perform(get("/api/todos"))
            .andExpect(status().isOk())
