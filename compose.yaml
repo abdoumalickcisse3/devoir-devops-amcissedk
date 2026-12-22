@@ -1,2 +1,22 @@
+name: devoir-amcissedk
+
 services:
-  
+  api:
+    image: todo-api:v1-amcissedk
+    ports:
+      - "8023:8080"
+    environment:
+      PROPRIETAIRE: amcissedk
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  client:
+    image: alpine
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["wget", "-qO-", "--header=Content-Type: application/json",
+              "--post-data={\"title\":\"D501-compose-amcissedk\"}", "http://api:8080/api/todos"]
